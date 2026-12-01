@@ -1,0 +1,46 @@
+{
+  "name": "certiflow",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "e2e"
+  ],
+  "scripts": {
+    "build": "tsc -b && npm run build -w @certiflow/web",
+    "typecheck": "tsc -b && tsc -p tsconfig.tests.json && npm run typecheck -w @certiflow/web -w @certiflow/e2e",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run --project unit --project web",
+    "test:integration": "vitest run --project integration",
+    "test:security": "vitest run --project security",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "npm run test -w @certiflow/e2e",
+    "dev": "concurrently -k -n api,worker,web \"npm run dev -w @certiflow/api\" \"npm run dev -w @certiflow/worker\" \"npm run dev -w @certiflow/web\"",
+    "db:migrate": "npm run migrate -w @certiflow/db",
+    "db:seed": "npm run seed -w @certiflow/db",
+    "ai:eval": "npm run eval -w @certiflow/ai",
+    "keys": "npm run keys -w @certiflow/domain --"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testcontainers/postgresql": "^12.2.2",
+    "@testcontainers/redis": "^12.2.2",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "testcontainers": "^12.2.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

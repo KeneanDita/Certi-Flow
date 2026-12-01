@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Tenant themes override these (US2). Text on --color-brand must keep 4.5:1 contrast. */
+@theme {
+  --color-brand: #1d4ed8;
+  --color-brand-strong: #1e3a8a;
+  --color-on-brand: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+}
