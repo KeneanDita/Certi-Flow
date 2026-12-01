@@ -1,0 +1,40 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "composite": false,
+    "declaration": false,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": false
+  },
+  "include": [
+    "packages/*/test",
+    "apps/api/test",
+    "apps/worker/test",
+    "vitest.config.ts",
+    "packages/shared/src/**/*.test.ts"
+  ],
+  "references": [
+    {
+      "path": "packages/shared"
+    },
+    {
+      "path": "packages/db"
+    },
+    {
+      "path": "packages/domain"
+    },
+    {
+      "path": "packages/platform"
+    },
+    {
+      "path": "apps/api"
+    },
+    {
+      "path": "apps/worker"
+    },
+    {
+      "path": "packages/pdf"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@certiflow/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@certiflow/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@certiflow/db": "*",
+    "@certiflow/shared": "*",
+    "drizzle-orm": "^0.45.4"
+  },
+  "scripts": {
+    "keys": "node --env-file-if-exists=../../.env --conditions=@certiflow/source --import tsx src/keys-cli.ts"
+  }
+}

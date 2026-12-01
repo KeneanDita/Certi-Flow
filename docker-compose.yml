@@ -1,0 +1,73 @@
+# Local development only. Ports bind to loopback. Override CERTIFLOW_*_PORT if one is in use.
+name: certiflow
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: certiflow
+      POSTGRES_USER: certiflow_owner
+      POSTGRES_PASSWORD: local-only-owner
+    ports: ['127.0.0.1:${CERTIFLOW_PG_PORT:-55432}:5432']
+    volumes: ['pgdata:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U certiflow_owner -d certiflow']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    # BullMQ requires noeviction; AOF keeps queued jobs across restarts.
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    ports: ['127.0.0.1:${CERTIFLOW_REDIS_PORT:-56379}:6379']
+    volumes: ['redisdata:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    # MinIO's own images are no longer anonymously pullable; see research.md R28.
+    image: cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
+    command: ['server', '/data', '--console-address', ':9001']
+    environment:
+      MINIO_ROOT_USER: local-only-minio
+      MINIO_ROOT_PASSWORD: local-only-minio-secret
+    ports:
+      - '127.0.0.1:${CERTIFLOW_MINIO_PORT:-59000}:9000'
+      - '127.0.0.1:${CERTIFLOW_MINIO_CONSOLE_PORT:-59001}:9001'
+    volumes: ['miniodata:/data']
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - '127.0.0.1:${CERTIFLOW_SMTP_PORT:-51025}:1025'
+      - '127.0.0.1:${CERTIFLOW_MAIL_UI_PORT:-58025}:8025'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8025/api/v2/messages?limit=1']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  clamav:
+    image: clamav/clamav:stable
+    ports: ['127.0.0.1:${CERTIFLOW_CLAMAV_PORT:-53310}:3310']
+    volumes: ['clamdata:/var/lib/clamav']
+    healthcheck:
+      test: ['CMD', 'clamdcheck.sh']
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 180s
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  clamdata:

@@ -1,0 +1,36 @@
+{
+  "name": "@certiflow/db",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@certiflow/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "@certiflow/source": "./src/testing.ts",
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./seed/fixtures": {
+      "@certiflow/source": "./src/seed/fixtures.ts",
+      "types": "./dist/seed/fixtures.d.ts",
+      "default": "./dist/seed/fixtures.js"
+    }
+  },
+  "dependencies": {
+    "@certiflow/shared": "*",
+    "@node-rs/argon2": "^2.2.2",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  },
+  "scripts": {
+    "migrate": "node --env-file-if-exists=../../.env --conditions=@certiflow/source --import tsx src/migrate-cli.ts",
+    "seed": "node --env-file-if-exists=../../.env --conditions=@certiflow/source --import tsx src/seed/cli.ts",
+    "seed:waiting": "node --env-file-if-exists=../../.env --conditions=@certiflow/source --import tsx src/seed/waiting-attempt-cli.ts"
+  }
+}

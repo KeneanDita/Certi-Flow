@@ -1,0 +1,20 @@
+{
+  "name": "@certiflow/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@certiflow/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./credentials": {
+      "@certiflow/source": "./src/credentials/index.ts",
+      "types": "./dist/credentials/index.d.ts",
+      "default": "./dist/credentials/index.js"
+    }
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
