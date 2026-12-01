@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{programTitle}}</title>
+    <style>
+      {{{fonts}}}
+      @page { size: A4 landscape; margin: 0; }
+      :root { --brand: {{{brand}}}; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 297mm; height: 209.5mm; overflow: hidden; }
+      body { font: 11pt CfSans, sans-serif; color: #111827; padding: 9mm; -webkit-print-color-adjust: exact; }
+      main { height: 100%; border: 1.2mm solid var(--brand); padding: 9mm 14mm 7mm; display: flex; flex-direction: column; align-items: center; text-align: center; overflow-wrap: anywhere; }
+      .logo { height: 18mm; } .logo img { max-height: 18mm; max-width: 80mm; }
+      .issuer { font-size: {{issuerSize}}; font-weight: 600; color: var(--brand); }
+      .heading { font-size: 12pt; letter-spacing: 2pt; text-transform: uppercase; margin-top: 4mm; }
+      .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 4mm; }
+      h1 { font: 600 {{nameSize}} CfSerif, serif; line-height: 1.15; }
+      .wording { font-size: {{wordingSize}}; }
+      h2 { font: 600 {{titleSize}} CfSerif, serif; line-height: 1.2; color: var(--brand); }
+      footer { width: 100%; display: grid; grid-template-columns: 1fr 70mm 46mm; align-items: end; gap: 8mm; text-align: left; }
+      dl { display: grid; gap: 1.5mm; } dl div { display: flex; gap: 3mm; } dt { width: 26mm; color: #4b5563; } dd { font-weight: 600; }
+      .signer { text-align: center; } .signer .ink { height: 16mm; } .signer img { max-height: 16mm; max-width: 60mm; }
+      .signer p { border-top: .3mm solid #4b5563; padding-top: 1.5mm; font-size: 10pt; min-height: 7mm; }
+      .qr svg { width: 46mm; height: 46mm; display: block; }
+      .verify { margin-top: 3mm; font-size: 8.5pt; color: #374151; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo">{{{logo}}}</div>
+      <p class="issuer">{{issuer}}</p>
+      <p class="heading">Certificate</p>
+      <div class="body">
+        <h1>{{holderName}}</h1>
+        <p class="wording">{{wording}}</p>
+        <h2>{{programTitle}}</h2>
+      </div>
+      <footer>
+        <dl>
+          <div><dt>Issued</dt><dd>{{issued}}</dd></div>
+          {{{expiry}}}
+          <div><dt>Credential ID</dt><dd>{{publicId}}</dd></div>
+        </dl>
+        <div class="signer"><div class="ink">{{{signature}}}</div><p>{{signerName}}</p></div>
+        <div class="qr">{{{qr}}}</div>
+      </footer>
+      <p class="verify">Scan the code to check this credential, or enter its ID at {{verifyAt}}</p>
+    </main>
+  </body>
+</html>
